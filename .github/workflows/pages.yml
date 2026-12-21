@@ -36,6 +36,24 @@ jobs:
       - run: npm run build
       - name: Verify repository paths and generated assets
         run: node scripts/verify-pages.mjs
+      - name: Test the production routes and capture screen sizes
+        run: npm run test:browser
+        env:
+          CHROMIUM_PATH: /usr/bin/google-chrome
+          SCREENSHOTS: '1'
+      - name: Build and verify the offline review copy
+        run: node scripts/export-demo.mjs
+        env:
+          CHROMIUM_PATH: /usr/bin/google-chrome
+      - name: Save the HTML demo and browser screenshots
+        if: github.event_name != 'pull_request'
+        uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6
+        with:
+          name: UiTMJConfession-Review
+          path: |
+            test-results/UiTMJConfession_Demo.html
+            test-results/*.png
+          if-no-files-found: error
       - name: Package the static demo
         if: github.event_name != 'pull_request'
         uses: actions/upload-pages-artifact@7b1f4a764d45c48632c6b24a0339c27f5614fb0b # v4
