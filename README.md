@@ -8,6 +8,12 @@ An independent student frontend demo for the UiTM Johor community. It has no ins
 
 [Mobile view](docs/screenshots/mobile.webp) · [Light appearance](docs/screenshots/light.webp) · [Stage 1 report](docs/STAGE_1_REPORT.md) · [Testing evidence](docs/TEST_REPORT.md)
 
+## Review without a development server
+
+Open the [workflow runs](https://github.com/anonym-del/UiTMJConfession/actions/workflows/pages.yml) and choose a successful run for the review branch. Download **UiTMJConfession-Review** from Artifacts, unzip the archive and open `UiTMJConfession_Demo.html` in a browser. The archive also contains the browser screenshots. GitHub may require sign-in for artifact downloads.
+
+To regenerate the offline copy locally after installing dependencies, set `CHROMIUM_PATH` and run `node scripts/export-demo.mjs`. The script generates a self-contained file in `test-results/` and checks the feed and editor offline. File-based sharing is disabled. The normal Vite production output retains route splitting.
+
 ## Start locally
 
 Use Node.js 24 and npm. The lockfile is committed. No accounts, API keys or environment file are needed.
