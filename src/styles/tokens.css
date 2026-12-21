@@ -1,4 +1,6 @@
 @import 'tailwindcss';
+@source not '../../docs';
+@source not '../../README.md';
 @font-face {
   font-family: Jakarta;
   font-style: normal;
