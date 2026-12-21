@@ -1,0 +1,214 @@
+.shimmer {
+  border-radius: 12px;
+  background: linear-gradient(105deg, var(--tint) 30%, var(--rule) 50%, var(--tint) 70%);
+  background-size: 200% 100%;
+  animation: shimmer 1.5s linear infinite;
+}
+.feature,
+.alert-link {
+  padding: 1.15rem;
+  font-size: 0.94rem;
+}
+.feature:hover,
+.alert-link:hover {
+  background: var(--hover);
+}
+.feature .small {
+  margin-top: 0.8rem;
+  display: block;
+}
+.explore-badge .badge {
+  padding: 0.52rem 0.83rem;
+  font-size: 0.83rem;
+  border: 1px solid transparent;
+}
+.explore-badge:hover .badge {
+  border-color: currentColor;
+}
+.alert-link {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+.alert-icon {
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: var(--tint);
+  width: 44px;
+  height: 44px;
+  flex-shrink: 0;
+  color: var(--muted);
+}
+.is-new .alert-icon {
+  color: var(--accent);
+  background: var(--active);
+}
+.is-new p {
+  font-weight: 650;
+}
+.split-buttons {
+  display: flex;
+  background: var(--tint);
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  padding: 4px;
+  gap: 5px;
+}
+.split-buttons button {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  font-size: 0.9rem;
+  font-weight: 650;
+  color: var(--muted);
+  border-radius: 12px;
+  min-height: 44px;
+  padding: 6px;
+}
+.split-buttons button[aria-pressed='true'] {
+  background: var(--surface);
+  color: var(--accent);
+  box-shadow: 0 2px 8px #06051a15;
+}
+.switch {
+  cursor: pointer;
+  min-height: 44px;
+}
+.switch input {
+  appearance: none;
+  border: 1px solid var(--muted);
+  background: var(--tint);
+  padding: 3px;
+  border-radius: 50px;
+  width: 46px;
+  height: 26px;
+  cursor: pointer;
+}
+.switch input:before {
+  content: '';
+  display: block;
+  background: var(--muted);
+  border-radius: 50%;
+  height: 18px;
+  width: 18px;
+  transition: transform var(--fast);
+}
+.switch input:checked {
+  background: #7342da;
+  border-color: #7342da;
+}
+.switch input:checked:before {
+  transform: translateX(20px);
+  background: white;
+}
+.stat {
+  background: var(--tint);
+  border-radius: 14px;
+  padding: 0.85rem 0.25rem;
+}
+.note {
+  font-size: 0.875rem;
+  background: var(--active);
+  color: var(--ink);
+  padding: 0.92rem;
+  border-radius: 14px;
+}
+.rule,
+.comment {
+  display: flex;
+  gap: 0.8rem;
+  border-top: 1px solid var(--rule);
+  padding-top: 1rem;
+  font-size: 0.943rem;
+}
+.comment {
+  padding-top: 14px;
+  line-height: 1.57;
+  margin-bottom: 4px;
+}
+.comment .icon {
+  height: 36px;
+}
+.replies {
+  margin-left: clamp(4px, 3vw, 27px);
+  padding-left: clamp(6px, 2vw, 18px);
+  border-left: 1px solid var(--rule);
+}
+.checkline {
+  font-size: 0.9rem;
+  min-height: 42px;
+}
+[aria-invalid='true'].field {
+  border-color: var(--danger);
+}
+#comments,
+input,
+textarea,
+select {
+  scroll-margin-block: calc(var(--head) + 1rem) 7rem;
+}
+.toast-zone {
+  position: fixed;
+  z-index: 25;
+  bottom: calc(5rem + env(safe-area-inset-bottom));
+  inset-inline: 0;
+  pointer-events: none;
+  display: grid;
+  justify-items: center;
+}
+.toast {
+  display: flex;
+  align-items: center;
+  padding: 0.35rem 0.55rem 0.35rem 1rem;
+  gap: 0.6rem;
+  pointer-events: auto;
+  box-shadow: var(--overlay);
+  background: var(--raise);
+  font-size: 0.86rem;
+  font-weight: 600;
+  max-width: min(420px, 92vw);
+  animation: sheet var(--normal) var(--ease-glide);
+}
+@media (min-width: 48rem) {
+  .toast-zone {
+    bottom: 2.5rem;
+  }
+}
+@media (max-width: 40rem) {
+  .stat .small {
+    font-size: 0.74rem;
+  }
+  .split-buttons button {
+    font-size: 0.8rem;
+    gap: 4px;
+  }
+  .profile-tabs button {
+    font-size: 0.755rem;
+  }
+  .alert-link {
+    padding: 1rem 0.75rem;
+    gap: 0.7rem;
+  }
+  .comment {
+    font-size: 0.88rem;
+  }
+  .split-buttons svg {
+    width: 15px;
+  }
+}
+@media (max-width: 47.99rem) and (max-height: 600px) {
+  body:has(:is(input, textarea):focus) :is(.sidebar nav, .float-create) {
+    display: none;
+  }
+}
+@media (forced-colors: active) {
+  .switch input {
+    appearance: auto;
+  }
+  .switch input:before {
+    display: none;
+  }
+}
